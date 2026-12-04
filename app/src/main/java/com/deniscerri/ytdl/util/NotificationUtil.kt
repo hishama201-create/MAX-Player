@@ -266,7 +266,7 @@ class NotificationUtil(var context: Context) {
 
         val contentText = StringBuilder("$title")
 
-        val bitmap = iconType.toBitmap(context)
+        val bitmap = iconType.toBitmap(context, getAppIconColor())
         notificationBuilder
             .setContentTitle("${res.getString(R.string.downloaded)} $title")
             .setSmallIcon(R.drawable.ic_stat_maxplayer)

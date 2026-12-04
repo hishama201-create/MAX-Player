@@ -616,7 +616,7 @@ object Extensions {
         }
     }
 
-    fun Int.toBitmap(context: Context): Bitmap{
+    fun Int.toBitmap(context: Context, tintColor: Int? = null): Bitmap{
         val drawable = ContextCompat.getDrawable(context, this)
         val bitmap = Bitmap.createBitmap(
             drawable!!.intrinsicWidth,
@@ -629,7 +629,7 @@ object Extensions {
         paint.setColorFilter(PorterDuffColorFilter(colorValue.data, PorterDuff.Mode.SRC_IN))
 
         val canvas = Canvas(bitmap)
-        DrawableCompat.setTint(drawable, ContextCompat.getColor(context, R.color.icon_fg))
+        DrawableCompat.setTint(drawable, tintColor ?: ContextCompat.getColor(context, R.color.icon_fg))
         drawable.setBounds(0, 0, canvas.width, canvas.height)
         drawable.draw(canvas)
         return bitmap
