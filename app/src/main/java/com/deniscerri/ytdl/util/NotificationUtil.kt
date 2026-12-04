@@ -20,6 +20,7 @@ import androidx.annotation.RequiresPermission
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.FileProvider
+import androidx.preference.PreferenceManager
 import androidx.documentfile.provider.DocumentFile
 import androidx.navigation.NavDeepLinkBuilder
 import com.deniscerri.ytdl.MainActivity
@@ -231,6 +232,14 @@ class NotificationUtil(var context: Context) {
         notificationManager.notify(DOWNLOAD_UPDATING_NOTIFICATION_ID, notificationBuilder.build())
     }
 
+    private fun getAppIconColor(): Int {
+        return when (PreferenceManager.getDefaultSharedPreferences(context).getString("ytdlnis_icon", "Default")) {
+            "BlueIcon" -> 0xFF005EB8.toInt()
+            "GreenIcon" -> 0xFF43BF24.toInt()
+            else -> 0xFFDB2E2E.toInt()
+        }
+    }
+
     @SuppressLint("MissingPermission")
     fun createDownloadFinished(
         id: Long,
@@ -261,6 +270,7 @@ class NotificationUtil(var context: Context) {
         notificationBuilder
             .setContentTitle("${res.getString(R.string.downloaded)} $title")
             .setSmallIcon(R.drawable.ic_stat_maxplayer)
+            .setColor(getAppIconColor())
             .setLargeIcon(bitmap)
             .setGroup(DOWNLOAD_FINISHED_NOTIFICATION_ID.toString())
             .setContentText(title)
@@ -333,6 +343,7 @@ class NotificationUtil(var context: Context) {
             //make summary notification
             val summaryNotification = getBuilder(DOWNLOAD_WORKER_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_maxplayer)
+                .setColor(getAppIconColor())
                 .setLargeIcon(bitmap)
                 .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
                 .setGroup(DOWNLOAD_FINISHED_NOTIFICATION_ID.toString())
