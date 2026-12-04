@@ -68,6 +68,13 @@ class MoreFragment : Fragment() {
         settings = view.findViewById(R.id.settings)
 
         val appIcon = view.findViewById<ImageView>(R.id.app_icon)
+        appIcon.setBackgroundResource(when (mainSharedPreferences.getString("ytdlnis_icon", "Default")) {
+            "LightIcon" -> R.drawable.ic_app_icon_light
+            "DarkIcon" -> R.drawable.ic_app_icon_dark
+            "BlueIcon" -> R.drawable.ic_app_icon_blue
+            "GreenIcon" -> R.drawable.ic_app_icon_green
+            else -> R.drawable.ic_app_icon
+        })
         if (mainSharedPreferences.getString("theme_accent", "blue") == "Default" && Build.VERSION.SDK_INT >= 32) {
             appIcon.backgroundTintList = MaterialColors.getColorStateList(requireContext(), R.attr.colorPrimary, ContextCompat.getColorStateList(requireContext(), R.color.icon_fg)!!)
         } else {
