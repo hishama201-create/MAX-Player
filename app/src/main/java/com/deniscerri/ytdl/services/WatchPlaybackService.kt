@@ -45,7 +45,7 @@ class WatchPlaybackService : Service() {
                         startFg(notification)
                     }
                     override fun onNotificationCancelled(notificationId: Int, dismissedByUser: Boolean) {
-                        stopSelf()
+                        if (detached) stopSelf()
                     }
                 })
                 .setSmallIconResourceId(R.drawable.ic_music)
