@@ -98,6 +98,7 @@
         android:paddingTop="6dp"
         android:textColor="?attr/colorOnSurfaceVariant"
         android:textSize="14sp"
+        android:textIsSelectable="true"
         android:visibility="gone"
  />
 
