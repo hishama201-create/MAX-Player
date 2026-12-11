@@ -629,9 +629,10 @@ object Extensions {
         paint.setColorFilter(PorterDuffColorFilter(colorValue.data, PorterDuff.Mode.SRC_IN))
 
         val canvas = Canvas(bitmap)
-        DrawableCompat.setTint(drawable, tintColor ?: ContextCompat.getColor(context, R.color.icon_fg))
-        drawable.setBounds(0, 0, canvas.width, canvas.height)
-        drawable.draw(canvas)
+        val tinted = DrawableCompat.wrap(drawable.constantState?.newDrawable()?.mutate() ?: drawable.mutate())
+        DrawableCompat.setTint(tinted, tintColor ?: ContextCompat.getColor(context, R.color.icon_fg))
+        tinted.setBounds(0, 0, canvas.width, canvas.height)
+        tinted.draw(canvas)
         return bitmap
     }
 
